@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>FightMan tutorial</title>
+<meta name="description" content="Download FightingEngine for Windows. Edit and test 3D fighters, then share a match pack.">
+<link rel="icon" href="img/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="manual">
+<aside><nav class="menu" aria-label="Site"><div><a class="logo" href="index.html"><img src="img/logo.png" width="100" height="99" alt="FightingEngine home"></a><p class="back"><a href="index.html">[Home]</a></p><h2>Download</h2><ul><li><a href="download.html">Windows</a></li><li><a href="https://github.com/ssencho/FightingEngine-Releases/releases">All versions</a></li></ul><h2>Community</h2><ul><li><a href="https://www.patreon.com/fightingengine">Patreon</a></li><li><a href="https://github.com/ssencho/FightingEngine-Releases">GitHub</a></li><li><a href="https://github.com/ssencho/FightingEngine-Releases/issues">Issues</a></li></ul></div><div><h2>Documentation</h2><ul><li><a href="guide.html#install">Install</a></li><li><a href="guide.html#your-first-match">Your first match</a></li><li><a href="guide.html#edit-a-move">Tutorial</a></li><li><a href="guide.html#add-the-hit">Hitboxes</a></li><li><a href="guide.html#export-a-match-pack">Match packs</a></li><li><a href="guide.html#set-up-blender">Blender</a></li><li><a href="license.html">License</a></li></ul></div></nav></aside>
+<main class="page"><article><h1>FightMan's elbow</h1>
+<p>Build a second elbow strike and chain it into a jab. The original <strong>Mid Elbow</strong> stays on forward + punch. Your new move uses <kbd>C</kbd>.</p>
+<h2 id="install">Install</h2>
+<p>Download the <a href="https://github.com/ssencho/FightingEngine-Releases/releases/download/v0.1.0/FightingEngine-0.1.0-Win64-Setup.exe">Windows x64 installer</a>. If Setup detects an installation, close the editor and player and choose <strong>Update</strong>. Select <strong>Launch FightingEngine Editor</strong> on the last screen.</p>
+<p>In the editor, choose <strong>File → Copy FightMan</strong>. Name the copy <code>FightManLab</code>, choose a new folder and select <strong>Copy the model and its assets to the project</strong>. Click <strong>Create Sheet</strong>.</p>
+<h2 id="your-first-match">Your first match</h2>
+<p>Press <kbd>F5</kbd> to start. Face right and press <kbd>→</kbd> + <kbd>Q</kbd> for <strong>Mid Elbow</strong>. Press <kbd>F1</kbd> to show the HUD and <kbd>F3</kbd> to show collision shapes. Choose <strong>Edit Move</strong> to return to the timeline.</p>
+<p><img alt="FightMan on Trapped Under Ice" src="img/practice.png"/></p>
+<h2 id="edit-a-move">Edit a move</h2>
+<ol>
+<li>Choose <strong>Moves → Edit Move</strong>. Select <strong>Mid Elbow</strong> and press <kbd>Space</kbd> with the timeline focused to play or pause.</li>
+<li>Choose <strong>Add Move → Empty Move</strong>. Leave the length blank.</li>
+<li>Find <strong>Mid Elbow</strong> in <strong>Assets → Motions</strong> and drag it onto <strong>Animation</strong>. Rename the move <strong>Practice Elbow</strong>.</li>
+<li>Check the timeline. The animation spans 40 frames. If it shows one frame, select <strong>Get Source Clip Length</strong>.</li>
+</ol>
+<p><img alt="Mid Elbow with its hitbox active on frames 13 and 14" src="img/elbow.png"/></p>
+<h3 id="assign-a-button">Assign a button</h3>
+<p>Open the arrow beside <strong>Command</strong> and choose <strong>+ Input While Idle</strong>. Under <strong>Edit Input…</strong>, choose <strong>Press</strong> and <strong>Neutral</strong>. Enable <strong>Unused buttons</strong> and select <strong>Button 5</strong>. The default keyboard binding is <kbd>C</kbd>.</p>
+<p>Set <strong>Start</strong> to 1, <strong>Last</strong> to 129, <strong>Trigger</strong> to 1 and <strong>Priority</strong> to 1. Click <strong>Apply</strong>. These frames belong to the idle state. The elbow still lasts 40 frames.</p>
+<p>Press <kbd>F5</kbd>, release the arrow keys and tap <kbd>C</kbd>. FightMan should swing without dealing damage.</p>
+<h3 id="add-the-hit">Add the hit</h3>
+<p>Return to <strong>Edit Move</strong>. Choose <strong>Box → + Add Separate Hit</strong> and attach a sphere to <code>L_LowerArm</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Active frames</td>
+<td>13–14</td>
+</tr>
+<tr>
+<td>Radius</td>
+<td>24 cm</td>
+</tr>
+<tr>
+<td>Attack height</td>
+<td>Mid</td>
+</tr>
+<tr>
+<td>Damage</td>
+<td>12</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Hitbox editor showing a 24 cm sphere on the left forearm" src="img/mid-elbow-hit.png"/></p>
+<p>Click <strong>Apply</strong> and press <kbd>F3</kbd>. Scrub from frame 12 to frame 15. The attack sphere should appear for exactly two frames.</p>
+<h3 id="link-the-jab">Link the jab</h3>
+<ol>
+<li>Select frames 15–30 on <strong>Practice Elbow</strong>.</li>
+<li>Choose <strong>Follow-ups → + String from Selected Range</strong>. Select <strong>Jab</strong> under <strong>Select Next Move…</strong>.</li>
+<li>Choose <strong>Press</strong> and <strong>P</strong>. Set <strong>Start</strong> to 15, <strong>Last</strong> to 30 and <strong>Trigger</strong> to 15. Under <strong>String conditions</strong>, choose <strong>Hit</strong>.</li>
+<li>Click <strong>Apply</strong>, save with <kbd>Ctrl</kbd> + <kbd>S</kbd> and press <kbd>F5</kbd>.</li>
+</ol>
+<p>At close range, tap <kbd>C</kbd> and press <kbd>Q</kbd> as the elbow connects. Now try it from outside striking distance. The jab should follow only when the elbow lands.</p>
+<h2 id="export-a-match-pack">Export a match pack</h2>
+<p>Choose <strong>File → Export Match Pack…</strong>. Select <strong>FightMan</strong>, <strong>Trapped Under Ice</strong> and <strong>NIGHT SKY</strong>. Save the lineup as <code>game.fegame</code> in your project so you can edit it later.</p>
+<p><img alt="Match pack settings for FightMan on Trapped Under Ice" src="img/pair.png"/></p>
+<p>Export to a new folder. To test the pack, choose <strong>File → Play Match Pack…</strong> and open the exported <code>roster.json</code>. Each player needs their own installation of FightingEngine.</p>
+<h2 id="set-up-blender">Set up Blender</h2>
+<p>The optional add-on is included in the installation folder under <code>Tools/Blender/fightingengine_rig-0.11.1.zip</code>.</p>
+<ol>
+<li>In Blender 4.0 or later, open <strong>Edit → Preferences → Add-ons</strong>.</li>
+<li>Choose <strong>Install from Disk…</strong> or <strong>Install…</strong>, select the ZIP and enable <strong>FightingEngine Rig &amp; Reactions</strong>.</li>
+<li>Set <strong>FightingEngine folder</strong> to the folder that contains <code>Editor.exe</code>.</li>
+<li>In the 3D Viewport, press <kbd>N</kbd> and select <strong>FightingEngine</strong>.</li>
+</ol>
+<p>For the full reference, open <strong>Help → Manual</strong> in the editor.</p>
+</article></main>
+</div>
+<footer class="foot"><p>FightingEngine. <a href="https://github.com/ssencho/FightingEngine-Releases">GitHub</a> &nbsp; <a href="https://www.patreon.com/fightingengine">Patreon</a></p></footer>
+</body>
+</html>
