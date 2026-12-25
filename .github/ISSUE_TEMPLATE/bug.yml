@@ -1,0 +1,48 @@
+name: Bug report
+description: Report a problem in FightingEngine.
+title: "[Bug] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: FightingEngine version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did it happen?
+      options:
+        - Setup
+        - Editor
+        - Emulator
+        - Match pack
+        - Player
+        - Blender add-on
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the move, frame or input if relevant.
+      placeholder: |
+        1. Open FightMan.
+        2. Select Mid Elbow.
+        3. Press F5.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened instead?
+      description: Remove names, personal paths and private project data from screenshots and logs.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Windows version and graphics card
+      placeholder: Windows 11, GeForce RTX 3060
